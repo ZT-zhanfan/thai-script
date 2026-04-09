@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เรียนภาษาไทย · Thai Script</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600&family=Pridi:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:       #d4870a;
+  --gold-lt:    #f0a830;
+  --teal:       #0e7a6b;
+  --teal-lt:    #14a090;
+  --coral:      #d4472a;
+  --ink:        #1a1f2e;
+  --ink-mid:    #3d4458;
+  --ink-dim:    #6e7590;
+  --glass:      rgba(255,255,255,0.86);
+  --glass-bd:   rgba(255,255,255,0.95);
+  --glass-sh:   0 2px 20px rgba(30,50,80,0.12);
+  --hud:        rgba(255,255,255,0.91);
+  --hud-bd:     rgba(180,190,210,0.50);
+  --label-bg:   rgba(255,255,255,0.93);
+  --label-bd:   rgba(14,122,107,0.25);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  font-family:'Outfit','Sarabun',sans-serif;
+  color:var(--ink);
+  overflow-x:hidden;
+  background:#87ceeb;
+}
+
+/* ══════════════════════════
+   BANG KHEN BEACH SCENE
+══════════════════════════ */
+.scene{position:fixed;inset:0;z-index:0;overflow:hidden}
+
+/* Sky — late afternoon transitioning to golden hour */
+.sky{
+  position:absolute;inset:0;
+  background:linear-gradient(
+    180deg,
+    #5ba8d4 0%,
+    #7fc4e8 18%,
+    #a8d8f0 32%,
+    #d4ebf8 45%,
+    #f5e8c8 58%,
+    #f0c878 70%,
+    #e8956a 80%,
+    #d4704a 88%,
+    #c85838 94%,
+    #b8422a 100%
+  );
+}
+
+/* Sun disc — low on horizon */
+.sun{
+  position:absolute;
+  width:96px;height:96px;
+  border-radius:50%;
+  background:radial-gradient(circle,#fffde0 0%,#ffd050 35%,#f5a020 60%,rgba(240,120,30,0) 75%);
+  box-shadow:0 0 60px 20px rgba(255,180,40,0.45),0 0 120px 40px rgba(255,130,20,0.20);
+  bottom:33%;left:50%;transform:translateX(-50%);
+  animation:sunPulse 5s ease-in-out infinite;
+}
+@keyframes sunPulse{
+  0%,100%{box-shadow:0 0 60px 20px rgba(255,180,40,0.45),0 0 120px 40px rgba(255,130,20,0.20)}
+  50%{box-shadow:0 0 80px 30px rgba(255,190,60,0.55),0 0 160px 60px rgba(255,140,30,0.28)}
+}
+
+/* Sun halo ring */
+.sun-halo{
+  position:absolute;
+  width:160px;height:160px;border-radius:50%;
+  border:1px solid rgba(255,200,80,0.18);
+  bottom:33%;left:50%;transform:translate(-50%,50%) translateY(calc(-48px));
+  animation:haloPulse 5s ease-in-out infinite;
+}
+@keyframes haloPulse{
+  0%,100%{opacity:0.6;transform:translate(-50%,50%) translateY(calc(-48px)) scale(1)}
+  50%{opacity:1;transform:translate(-50%,50%) translateY(calc(-48px)) scale(1.04)}
+}
+
+/* Horizon glow */
+.horizon{
+  position:absolute;bottom:28%;left:0;right:0;height:180px;
+  background:radial-gradient(ellipse 80% 100% at 50% 100%,rgba(255,160,60,0.30) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+/* Sea */
+.sea{
+  position:absolute;bottom:0;left:0;right:0;height:32%;
+  background:linear-gradient(
+    180deg,
+    #2e8fb8 0%,
+    #1e7aa8 20%,
+    #176090 50%,
+    #104870 80%,
+    #0a3050 100%
+  );
+}
+
+/* Sea shimmer — sun reflection */
+.shimmer{
+  position:absolute;top:0;left:0;right:0;height:60%;
+  background:radial-gradient(ellipse 55% 80% at 50% 0%,rgba(255,200,80,0.22) 0%,transparent 70%);
+  animation:shimmerAnim 3s ease-in-out infinite;
+}
+@keyframes shimmerAnim{
+  0%,100%{opacity:0.7;transform:scaleX(1)}
+  50%{opacity:1;transform:scaleX(1.04)}
+}
+
+/* Waves */
+.waves{position:absolute;bottom:0;left:0;right:0;height:100%;overflow:hidden;pointer-events:none}
+.wave{
+  position:absolute;left:-10%;width:120%;
+  border-radius:50%;
+  background:rgba(255,255,255,0.055);
+  animation:waveRoll linear infinite;
+}
+@keyframes waveRoll{
+  0%{transform:translateX(0) translateY(0)}
+  50%{transform:translateX(2%) translateY(-4px)}
+  100%{transform:translateX(0) translateY(0)}
+}
+
+/* Beach sand */
+.sand{
+  position:absolute;bottom:0;left:0;right:0;height:22%;
+  background:linear-gradient(
+    180deg,
+    #d4b87a 0%,
+    #c8a860 30%,
+    #bc9848 60%,
+    #b08838 100%
+  );
+  clip-path:polygon(0 25%,15% 10%,30% 20%,50% 8%,70% 18%,85% 5%,100% 15%,100% 100%,0 100%);
+}
+
+/* Wet sand shine */
+.sand-wet{
+  position:absolute;bottom:0;left:0;right:0;height:8%;
+  background:linear-gradient(180deg,rgba(180,160,80,0.0) 0%,rgba(200,180,100,0.35) 50%,rgba(160,140,60,0.5) 100%);
+}
+
+/* Palm silhouettes */
+.palms{position:absolute;bottom:16%;left:0;right:0;pointer-events:none}
+.palms svg{width:100%;height:220px}
+
+/* Clouds */
+.clouds{position:absolute;inset:0;pointer-events:none}
+.cloud{
+  position:absolute;border-radius:50%;
+  background:rgba(255,255,255,0.42);
+  filter:blur(22px);
+  animation:cloudDrift linear infinite;
+}
+@keyframes cloudDrift{from{transform:translateX(0)}to{transform:translateX(80px)}}
+
+/* Floating sparkle dots on sea */
+.sparkle{
+  position:absolute;
+  width:3px;height:3px;border-radius:50%;
+  background:rgba(255,230,120,0.7);
+  animation:sparkleAnim ease-in-out infinite;
+}
+@keyframes sparkleAnim{
+  0%,100%{opacity:0;transform:scale(0.5)}
+  50%{opacity:1;transform:scale(1.2)}
+}
+
+/* ══════════════════════════
+   HUD
+══════════════════════════ */
+.hud{
+  position:relative;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 28px;
+  background:var(--hud);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--hud-bd);
+  box-shadow:0 1px 16px rgba(30,60,100,0.09);
+}
+.hud-logo{
+  font-family:'Sarabun',sans-serif;font-weight:600;font-size:1.1rem;
+  color:var(--teal);letter-spacing:0.03em;
+}
+.hud-logo em{font-style:normal;color:var(--ink);font-weight:400;font-size:0.9rem;margin-left:6px}
+.hud-clock{text-align:right}
+.hud-time{
+  font-family:'Outfit',sans-serif;font-weight:500;font-size:1.38rem;
+  letter-spacing:0.06em;color:var(--ink);
+  font-variant-numeric:tabular-nums;line-height:1;
+}
+.hud-date{font-size:11px;color:var(--ink-dim);letter-spacing:0.1em;margin-top:2px}
+
+/* ══════════════════════════
+   MAIN
+══════════════════════════ */
+.main{position:relative;z-index:10;padding:0 14px 80px;max-width:960px;margin:0 auto}
+
+/* ── top tabs ── */
+.top-tabs{display:flex;justify-content:center;gap:8px;padding:20px 0 6px;flex-wrap:wrap}
+.top-tab{
+  font-family:'Outfit',sans-serif;font-weight:500;font-size:0.9rem;letter-spacing:0.05em;
+  padding:9px 24px;border-radius:24px;
+  border:1.5px solid rgba(150,160,185,0.28);
+  background:var(--glass);backdrop-filter:blur(12px);
+  color:var(--ink-mid);cursor:pointer;transition:all 0.2s;
+}
+.top-tab:hover{border-color:rgba(14,122,107,0.4);color:var(--teal)}
+.top-tab.at{background:var(--teal);border-color:var(--teal);color:#fff}
+.top-tab.av{background:var(--gold);border-color:var(--gold);color:#fff}
+.top-tab.as{background:var(--coral);border-color:var(--coral);color:#fff}
+
+/* ── controls ── */
+.controls{
+  display:flex;align-items:center;justify-content:center;
+  gap:10px;padding:12px 0 16px;flex-wrap:wrap;
+}
+.ctrl-btn{
+  font-family:'Outfit',sans-serif;font-weight:400;font-size:0.85rem;letter-spacing:0.04em;
+  padding:8px 20px;border-radius:18px;
+  border:1.5px solid rgba(150,160,185,0.30);
+  background:rgba(255,255,255,0.84);backdrop-filter:blur(10px);
+  color:var(--ink-mid);cursor:pointer;transition:all 0.18s;
+}
+.ctrl-btn:hover{border-color:rgba(14,122,107,0.38);color:var(--teal);background:rgba(255,255,255,0.96)}
+.ctrl-btn.hide-active{background:var(--gold);border-color:var(--gold);color:#fff}
+.ctrl-btn.rand-active{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* ── section label ── */
+.section-row{display:flex;align-items:center;margin-bottom:10px;gap:10px}
+.section-row::after{content:'';flex:1;height:1px;background:rgba(14,122,107,0.12)}
+.slabel{
+  display:inline-flex;align-items:center;
+  font-family:'Outfit',sans-serif;font-weight:500;font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--teal);background:var(--label-bg);
+  border:1px solid var(--label-bd);border-radius:4px;
+  padding:4px 12px;white-space:nowrap;
+  box-shadow:0 1px 4px rgba(14,122,107,0.08);
+}
+
+/* ── kana cards ── */
+.kana-section{margin-bottom:20px}
+.kana-grid{display:grid;gap:6px}
+.card{
+  background:var(--glass);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--glass-bd);
+  border-radius:12px;
+  padding:10px 5px 9px;
+  text-align:center;
+  box-shadow:var(--glass-sh);
+  transition:border-color 0.18s,transform 0.14s,box-shadow 0.14s;
+  cursor:default;
+}
+.card:hover{border-color:rgba(14,122,107,0.30);transform:translateY(-2px);box-shadow:0 6px 24px rgba(30,60,100,0.14)}
+.card.empty{background:transparent;border-color:transparent;box-shadow:none;pointer-events:none}
+
+/* Thai character */
+.thai{
+  font-family:'Sarabun','Pridi',sans-serif;font-size:1.55rem;font-weight:400;
+  color:var(--ink);line-height:1.1;display:block;
+}
+/* Romanization */
+.rom{
+  font-family:'Outfit',sans-serif;font-weight:400;font-size:0.68rem;letter-spacing:0.10em;
+  color:var(--teal);margin-top:5px;display:block;
+  transition:opacity 0.22s;min-height:12px;
+}
+/* Class label (consonant class) */
+.cls{
+  font-family:'Outfit',sans-serif;font-weight:500;font-size:0.58rem;letter-spacing:0.15em;
+  margin-top:3px;display:block;min-height:10px;
+}
+.cls.h{color:var(--coral)}
+.cls.m{color:var(--gold)}
+.cls.l{color:var(--teal-lt)}
+/* Meaning */
+.meaning{
+  font-family:'Outfit',sans-serif;font-weight:300;font-size:0.60rem;letter-spacing:0.06em;
+  color:var(--ink-dim);margin-top:2px;display:block;min-height:10px;
+}
+.rom.hidden,.cls.hidden,.meaning.hidden{opacity:0}
+
+/* Vowel cards — slightly wider */
+.vowel-grid{display:grid;gap:6px}
+.vcard{
+  background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--glass-bd);border-radius:12px;
+  padding:10px 6px 9px;text-align:center;
+  box-shadow:var(--glass-sh);
+  transition:border-color 0.18s,transform 0.14s;cursor:default;
+}
+.vcard:hover{border-color:rgba(212,135,10,0.30);transform:translateY(-2px)}
+.vcard.empty{background:transparent;border-color:transparent;box-shadow:none;pointer-events:none}
+.vthai{
+  font-family:'Sarabun',sans-serif;font-size:1.4rem;font-weight:400;
+  color:var(--ink);line-height:1.2;display:block;
+  /* placeholder dash for vowel position */
+}
+.vrom{
+  font-family:'Outfit',sans-serif;font-weight:400;font-size:0.67rem;letter-spacing:0.1em;
+  color:var(--gold);margin-top:5px;display:block;
+  transition:opacity 0.22s;min-height:12px;
+}
+.vtype{
+  font-family:'Outfit',sans-serif;font-weight:500;font-size:0.58rem;letter-spacing:0.12em;
+  color:var(--ink-dim);margin-top:2px;display:block;min-height:10px;
+}
+.vrom.hidden,.vtype.hidden{opacity:0}
+
+/* Tone cards */
+.tone-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tcard{
+  background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--glass-bd);border-radius:14px;
+  padding:16px 8px 14px;text-align:center;
+  box-shadow:var(--glass-sh);
+  transition:border-color 0.18s,transform 0.14s;cursor:default;
+}
+.tcard:hover{transform:translateY(-2px);border-color:rgba(212,71,42,0.30)}
+.ttone{
+  font-family:'Sarabun',sans-serif;font-size:2.2rem;font-weight:400;
+  color:var(--ink);line-height:1;display:block;
+}
+.tmark{
+  font-family:'Outfit',sans-serif;font-weight:500;font-size:0.75rem;letter-spacing:0.08em;
+  color:var(--coral);margin-top:6px;display:block;
+}
+.tname-th{
+  font-family:'Sarabun',sans-serif;font-size:0.8rem;font-weight:400;
+  color:var(--ink-mid);margin-top:4px;display:block;
+}
+.tdesc{
+  font-family:'Outfit',sans-serif;font-weight:300;font-size:0.67rem;letter-spacing:0.06em;
+  color:var(--ink-dim);margin-top:4px;display:block;
+  transition:opacity 0.22s;min-height:12px;
+}
+.texample{
+  font-family:'Sarabun',sans-serif;font-size:1.0rem;font-weight:400;
+  color:var(--teal);margin-top:6px;display:block;
+  transition:opacity 0.22s;min-height:18px;
+}
+.tdesc.hidden,.texample.hidden{opacity:0}
+
+/* Panel */
+.panel{display:none}
+.panel.active{display:block}
+
+/* Highlight for random quiz */
+.quiz-hl{
+  border-color:var(--gold) !important;
+  box-shadow:0 0 0 3px rgba(212,135,10,0.22) !important;
+  background:rgba(212,135,10,0.07) !important;
+}
+</style>
+</head>
+<body>
+
+<!-- ══ SCENE ══ -->
+<div class="scene">
+  <div class="sky"></div>
+
+  <!-- Clouds -->
+  <div class="clouds">
+    <div class="cloud" style="width:280px;height:70px;left:8%;top:6%;animation-duration:110s;opacity:0.7"></div>
+    <div class="cloud" style="width:200px;height:50px;left:60%;top:4%;animation-duration:140s;animation-delay:-50s;opacity:0.55"></div>
+    <div class="cloud" style="width:160px;height:40px;left:35%;top:12%;animation-duration:95s;animation-delay:-30s;opacity:0.65"></div>
+    <div class="cloud" style="width:240px;height:55px;left:72%;top:10%;animation-duration:120s;animation-delay:-80s;opacity:0.45"></div>
+  </div>
+
+  <div class="sun"></div>
+  <div class="sun-halo"></div>
+  <div class="horizon"></div>
+
+  <!-- Sea -->
+  <div class="sea">
+    <div class="shimmer"></div>
+    <div class="waves">
+      <div class="wave" style="height:18px;bottom:74%;animation-duration:6s;animation-delay:0s;opacity:0.6"></div>
+      <div class="wave" style="height:22px;bottom:55%;animation-duration:8s;animation-delay:-2s;opacity:0.5"></div>
+      <div class="wave" style="height:16px;bottom:38%;animation-duration:7s;animation-delay:-4s;opacity:0.45"></div>
+      <div class="wave" style="height:20px;bottom:18%;animation-duration:5s;animation-delay:-1s;opacity:0.55"></div>
+    </div>
+  </div>
+
+  <!-- Sea sparkles -->
+  <div id="sparkles"></div>
+
+  <!-- Sand -->
+  <div class="sand"></div>
+  <div class="sand-wet"></div>
+
+  <!-- Palm silhouettes -->
+  <div class="palms">
+    <svg viewBox="0 0 1200 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="palmG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(20,30,15,0.85)"/>
+          <stop offset="100%" stop-color="rgba(30,40,20,0.65)"/>
+        </linearGradient>
+      </defs>
+      <!-- Left palm -->
+      <rect fill="url(#palmG)" x="58" y="60" width="10" height="160" rx="5"/>
+      <!-- Palm fronds left -->
+      <path fill="url(#palmG)" d="M63,65 Q30,20 5,30 Q25,45 63,70"/>
+      <path fill="url(#palmG)" d="M63,65 Q20,50 10,80 Q35,70 63,75"/>
+      <path fill="url(#palmG)" d="M63,65 Q40,10 80,5 Q75,30 63,70"/>
+      <path fill="url(#palmG)" d="M63,65 Q100,20 110,40 Q90,50 63,72"/>
+      <path fill="url(#palmG)" d="M63,65 Q105,60 120,85 Q95,78 63,75"/>
+      <!-- coconuts -->
+      <circle fill="url(#palmG)" cx="58" cy="72" r="5"/>
+      <circle fill="url(#palmG)" cx="68" cy="68" r="4"/>
+
+      <!-- Right palm -->
+      <rect fill="url(#palmG)" x="1125" y="40" width="10" height="180" rx="5"/>
+      <path fill="url(#palmG)" d="M1130,45 Q1095,5 1070,15 Q1090,30 1130,50"/>
+      <path fill="url(#palmG)" d="M1130,45 Q1085,35 1075,65 Q1100,55 1130,55"/>
+      <path fill="url(#palmG)" d="M1130,45 Q1155,0 1180,10 Q1165,28 1130,52"/>
+      <path fill="url(#palmG)" d="M1130,45 Q1170,25 1185,50 Q1162,52 1130,55"/>
+      <path fill="url(#palmG)" d="M1130,45 Q1175,55 1190,80 Q1165,70 1130,58"/>
+      <circle fill="url(#palmG)" cx="1124" cy="52" r="5"/>
+      <circle fill="url(#palmG)" cx="1135" cy="48" r="4"/>
+
+      <!-- Mid-right smaller palm -->
+      <rect fill="url(#palmG)" x="890" y="100" width="7" height="120" rx="3.5"/>
+      <path fill="url(#palmG)" d="M893,105 Q865,70 848,78 Q865,88 893,112"/>
+      <path fill="url(#palmG)" d="M893,105 Q860,98 855,118 Q875,110 893,115"/>
+      <path fill="url(#palmG)" d="M893,105 Q915,68 930,75 Q918,88 893,112"/>
+      <path fill="url(#palmG)" d="M893,105 Q920,100 928,118 Q910,112 893,115"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ══ HUD ══ -->
+<div class="hud">
+  <div class="hud-logo">เรียนภาษาไทย <em>· Bang Khen · ภาษาไทย</em></div>
+  <div class="hud-clock">
+    <div class="hud-time" id="clock">00:00:00</div>
+    <div class="hud-date" id="date-disp">---</div>
+  </div>
+</div>
+
+<!-- ══ MAIN ══ -->
+<div class="main">
+
+  <div class="top-tabs">
+    <button class="top-tab at" onclick="showTab('cons')">子音 · Consonants (44)</button>
+    <button class="top-tab"    onclick="showTab('vowel')">母音 · Vowels (32)</button>
+    <button class="top-tab"    onclick="showTab('tone')">聲調 · Tones (5)</button>
+  </div>
+
+  <!-- Controls (shared) -->
+  <div class="controls">
+    <button class="ctrl-btn" id="btn-hide" onclick="toggleHide()">🔤 遮蔽讀音</button>
+    <button class="ctrl-btn" id="btn-rand" onclick="doRandom()">🎲 隨機抽考</button>
+    <button class="ctrl-btn" onclick="clearQuiz()">✕ 清除</button>
+  </div>
+
+  <!-- ════ CONSONANTS ════ -->
+  <div id="panel-cons" class="panel active">
+    <div class="kana-section">
+      <div class="section-row"><span class="slabel">高子音 · High Class (11)</span></div>
+      <div class="kana-grid" style="grid-template-columns:repeat(auto-fill,minmax(70px,1fr))" id="g-high"></div>
+    </div>
+    <div class="kana-section">
+      <div class="section-row"><span class="slabel">中子音 · Mid Class (9)</span></div>
+      <div class="kana-grid" style="grid-template-columns:repeat(auto-fill,minmax(70px,1fr))" id="g-mid"></div>
+    </div>
+    <div class="kana-section">
+      <div class="section-row"><span class="slabel">低子音 · Low Class (24)</span></div>
+      <div class="kana-grid" style="grid-template-columns:repeat(auto-fill,minmax(70px,1fr))" id="g-low"></div>
+    </div>
+  </div>
+
+  <!-- ════ VOWELS ════ -->
+  <div id="panel-vowel" class="panel">
+    <div class="kana-section">
+      <div class="section-row"><span class="slabel">短母音 · Short Vowels (9)</span></div>
+      <div class="vowel-grid" style="grid-template-columns:repeat(auto-fill,minmax(82px,1fr))" id="g-vshort"></div>
+    </div>
+    <div class="kana-section">
+      <div class="section-row"><span class="slabel">長母音 · Long Vowels (9)</span></div>
+      <div class="vowel-grid" style="grid-template-columns:repeat(auto-fill,minmax(82px,1fr))" id="g-vlong"></div>
+    </div>
+    <div class="kana-section">
+      <div class="section-row"><span class="slabel">雙元音 · Diphthongs (6)</span></div>
+      <div class="vowel-grid" style="grid-template-columns:repeat(auto-fill,minmax(82px,1fr))" id="g-vdip"></div>
+    </div>
+    <div class="kana-section">
+      <div class="section-row"><span class="slabel">特殊母音 · Special (8)</span></div>
+      <div class="vowel-grid" style="grid-template-columns:repeat(auto-fill,minmax(82px,1fr))" id="g-vspec"></div>
+    </div>
+  </div>
+
+  <!-- ════ TONES ════ -->
+  <div id="panel-tone" class="panel">
+    <div class="kana-section">
+      <div class="section-row"><span class="slabel">五聲調 · Five Tones</span></div>
+      <div class="tone-grid" id="g-tone"></div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+// ══════════════════════════════════════
+// DATA
+// ══════════════════════════════════════
+
+// Consonants — {t: thai, r: rtgs romanization, c: class h/m/l, m: meaning}
+const CONS_HIGH = [
+  {t:'ข',r:'kh',c:'h',m:'ไข่ (egg)'},
+  {t:'ฃ',r:'kh',c:'h',m:'ขวด (bottle)'},
+  {t:'ฉ',r:'ch',c:'h',m:'ฉิ่ง (cymbals)'},
+  {t:'ฐ',r:'th',c:'h',m:'ฐาน (pedestal)'},
+  {t:'ถ',r:'th',c:'h',m:'ถุง (bag)'},
+  {t:'ผ',r:'ph',c:'h',m:'ผึ้ง (bee)'},
+  {t:'ฝ',r:'f',c:'h',m:'ฝา (lid)'},
+  {t:'ศ',r:'s',c:'h',m:'ศาลา (pavilion)'},
+  {t:'ษ',r:'s',c:'h',m:'ฤๅษี (hermit)'},
+  {t:'ส',r:'s',c:'h',m:'เสือ (tiger)'},
+  {t:'ห',r:'h',c:'h',m:'หีบ (chest)'},
+];
+const CONS_MID = [
+  {t:'ก',r:'k',c:'m',m:'ไก่ (chicken)'},
+  {t:'จ',r:'ch/j',c:'m',m:'จาน (plate)'},
+  {t:'ด',r:'d',c:'m',m:'เด็ก (child)'},
+  {t:'ต',r:'t',c:'m',m:'เต่า (turtle)'},
+  {t:'บ',r:'b',c:'m',m:'ใบไม้ (leaf)'},
+  {t:'ป',r:'p',c:'m',m:'ปลา (fish)'},
+  {t:'อ',r:'–',c:'m',m:'อ่าง (basin)'},
+  {t:'ฎ',r:'d',c:'m',m:'ชฎา (crown)'},
+  {t:'ฏ',r:'t',c:'m',m:'ปฏัก (goad)'},
+];
+const CONS_LOW = [
+  {t:'ง',r:'ng',c:'l',m:'งู (snake)'},
+  {t:'ค',r:'kh',c:'l',m:'ควาย (buffalo)'},
+  {t:'ฅ',r:'kh',c:'l',m:'คน (person)'},
+  {t:'ฆ',r:'kh',c:'l',m:'ระฆัง (bell)'},
+  {t:'ช',r:'ch',c:'l',m:'ช้าง (elephant)'},
+  {t:'ซ',r:'s',c:'l',m:'โซ่ (chain)'},
+  {t:'ญ',r:'y',c:'l',m:'หญิง (woman)'},
+  {t:'ฒ',r:'th',c:'l',m:'ผู้เฒ่า (elder)'},
+  {t:'ณ',r:'n',c:'l',m:'เณร (novice)'},
+  {t:'ท',r:'th',c:'l',m:'ทหาร (soldier)'},
+  {t:'ธ',r:'th',c:'l',m:'ธง (flag)'},
+  {t:'น',r:'n',c:'l',m:'หนู (rat)'},
+  {t:'พ',r:'ph',c:'l',m:'พาน (tray)'},
+  {t:'ฟ',r:'f',c:'l',m:'ฟัน (tooth)'},
+  {t:'ภ',r:'ph',c:'l',m:'สำเภา (junk)'},
+  {t:'ม',r:'m',c:'l',m:'ม้า (horse)'},
+  {t:'ย',r:'y',c:'l',m:'ยักษ์ (giant)'},
+  {t:'ร',r:'r',c:'l',m:'เรือ (boat)'},
+  {t:'ล',r:'l',c:'l',m:'ลิง (monkey)'},
+  {t:'ว',r:'w',c:'l',m:'แหวน (ring)'},
+  {t:'ฬ',r:'l',c:'l',m:'จุฬา (kite)'},
+  {t:'ฮ',r:'h',c:'l',m:'นกฮูก (owl)'},
+  {t:'ฑ',r:'th',c:'l',m:'มณโฑ (name)'},
+  {t:'ฌ',r:'ch',c:'l',m:'เฌอ (tree)'},
+];
+
+// Vowels — {t: form (– = consonant position), r: romanized sound, tp: short/long/diph/spec}
+const V_SHORT = [
+  {t:'◌ะ',r:'a',tp:'short'},
+  {t:'◌ิ',r:'i',tp:'short'},
+  {t:'◌ึ',r:'ue',tp:'short'},
+  {t:'◌ุ',r:'u',tp:'short'},
+  {t:'เ◌ะ',r:'e',tp:'short'},
+  {t:'แ◌ะ',r:'ae',tp:'short'},
+  {t:'โ◌ะ',r:'o',tp:'short'},
+  {t:'เ◌าะ',r:'o (short)',tp:'short'},
+  {t:'เ◌อะ',r:'oe',tp:'short'},
+];
+const V_LONG = [
+  {t:'◌า',r:'aa',tp:'long'},
+  {t:'◌ี',r:'ii',tp:'long'},
+  {t:'◌ื',r:'uue',tp:'long'},
+  {t:'◌ู',r:'uu',tp:'long'},
+  {t:'เ◌',r:'ee',tp:'long'},
+  {t:'แ◌',r:'aae',tp:'long'},
+  {t:'โ◌',r:'oo',tp:'long'},
+  {t:'◌อ',r:'oo (low)',tp:'long'},
+  {t:'เ◌อ',r:'ooe',tp:'long'},
+];
+const V_DIPH = [
+  {t:'เ◌ีย',r:'ia',tp:'diph'},
+  {t:'เ◌ือ',r:'uea',tp:'diph'},
+  {t:'◌ัว',r:'ua',tp:'diph'},
+  {t:'ไ◌',r:'ai',tp:'diph'},
+  {t:'ใ◌',r:'ai',tp:'diph'},
+  {t:'เ◌า',r:'ao',tp:'diph'},
+];
+const V_SPEC = [
+  {t:'◌ํา',r:'am',tp:'spec'},
+  {t:'เ◌ย',r:'oei',tp:'spec'},
+  {t:'◌วย',r:'uai',tp:'spec'},
+  {t:'เ◌ว',r:'eo',tp:'spec'},
+  {t:'แ◌ว',r:'aeo',tp:'spec'},
+  {t:'เ◌็ว',r:'eo (short)',tp:'spec'},
+  {t:'ฤ',r:'rue/ri',tp:'spec'},
+  {t:'ฦ',r:'lue',tp:'spec'},
+];
+
+// Tones
+const TONES = [
+  {ttone:'สามัญ',tmark:'ไม่มีวรรณยุกต์',tname:'สามัญ',tdesc:'Mid tone — flat, even',texample:'กา (kaa) — crow'},
+  {ttone:'เอก',tmark:'◌่',tname:'เอก',tdesc:'Low tone — drops down',texample:'ก่า (kàa)'},
+  {ttone:'โท',tmark:'◌้',tname:'โท',tdesc:'Falling tone — starts mid, falls',texample:'ก้า (kâa)'},
+  {ttone:'ตรี',tmark:'◌๊',tname:'ตรี',tdesc:'High tone — slightly above mid',texample:'ก๊า (káa)'},
+  {ttone:'จัตวา',tmark:'◌๋',tname:'จัตวา',tdesc:'Rising tone — starts low, rises',texample:'ก๋า (kǎa)'},
+];
+
+// ══════════════════════════════════════
+// BUILD
+// ══════════════════════════════════════
+function consCell(item){
+  const c=document.createElement('div');
+  c.className='card';c.dataset.group='cons';
+  const clsLabel={h:'HIGH',m:'MID',l:'LOW'}[item.c];
+  c.innerHTML=`<span class="thai">${item.t}</span><span class="rom">${item.r}</span><span class="cls ${item.c}">${clsLabel}</span><span class="meaning">${item.m}</span>`;
+  return c;
+}
+function vowelCell(item){
+  const c=document.createElement('div');
+  c.className='vcard';c.dataset.group='vowel';
+  const typeLabel={short:'短',long:'長',diph:'雙',spec:'特'}[item.tp];
+  c.innerHTML=`<span class="vthai">${item.t}</span><span class="vrom">${item.r}</span><span class="vtype">${typeLabel}</span>`;
+  return c;
+}
+function toneCell(item){
+  const c=document.createElement('div');
+  c.className='tcard';c.dataset.group='tone';
+  c.innerHTML=`<span class="ttone" style="font-size:1rem;font-family:'Sarabun'">${item.ttone}</span><span class="tmark">${item.tmark}</span><span class="tname-th">${item.tname}</span><span class="tdesc">${item.tdesc}</span><span class="texample">${item.texample}</span>`;
+  return c;
+}
+function fill(id,items,fn){
+  const g=document.getElementById(id);if(!g)return;
+  g.innerHTML='';items.forEach(i=>g.appendChild(fn(i)));
+}
+
+fill('g-high',CONS_HIGH,consCell);
+fill('g-mid',CONS_MID,consCell);
+fill('g-low',CONS_LOW,consCell);
+fill('g-vshort',V_SHORT,vowelCell);
+fill('g-vlong',V_LONG,vowelCell);
+fill('g-vdiph',V_DIPH,vowelCell);  // Note: HTML id is g-vdip but fill corrected below
+fill('g-vspec',V_SPEC,vowelCell);
+fill('g-tone',TONES,toneCell);
+
+// fix id mismatch
+(function(){const g=document.getElementById('g-vdiph')||document.getElementById('g-vdip');
+ if(g){g.innerHTML='';V_DIPH.forEach(i=>g.appendChild(vowelCell(i)));}})();
+
+// ══════════════════════════════════════
+// STATE / TOGGLE / QUIZ
+// ══════════════════════════════════════
+let hiding=false;
+let quizEl=null;
+let curTab='cons';
+
+function toggleHide(){
+  hiding=!hiding;
+  const btn=document.getElementById('btn-hide');
+  btn.textContent=hiding?'👁 顯示讀音':'🔤 遮蔽讀音';
+  btn.classList.toggle('hide-active',hiding);
+  // consonants
+  document.querySelectorAll('.rom,.cls,.meaning').forEach(el=>el.classList.toggle('hidden',hiding));
+  // vowels
+  document.querySelectorAll('.vrom,.vtype').forEach(el=>el.classList.toggle('hidden',hiding));
+  // tones
+  document.querySelectorAll('.tdesc,.texample').forEach(el=>el.classList.toggle('hidden',hiding));
+}
+
+function doRandom(){
+  clearQuiz();
+  let selector='.card:not(.empty)';
+  if(curTab==='vowel') selector='.vcard:not(.empty)';
+  else if(curTab==='tone') selector='.tcard';
+  const cells=Array.from(document.querySelectorAll('#panel-'+curTab+' '+selector));
+  if(!cells.length)return;
+  const pick=cells[Math.floor(Math.random()*cells.length)];
+  pick.classList.add('quiz-hl');
+  quizEl=pick;
+  pick.scrollIntoView({behavior:'smooth',block:'center'});
+  document.getElementById('btn-rand').classList.add('rand-active');
+}
+
+function clearQuiz(){
+  if(quizEl){quizEl.classList.remove('quiz-hl');quizEl=null}
+  document.getElementById('btn-rand').classList.remove('rand-active');
+}
+
+function showTab(name){
+  curTab=name;
+  clearQuiz();
+  ['cons','vowel','tone'].forEach(t=>{
+    document.getElementById('panel-'+t).classList.toggle('active',t===name);
+  });
+  const tabs=document.querySelectorAll('.top-tab');
+  const cls=['at','av','as'];
+  const names=['cons','vowel','tone'];
+  tabs.forEach((t,i)=>{t.className='top-tab'+(names[i]===name?' '+cls[i]:'')});
+}
+
+// ══════════════════════════════════════
+// CLOCK
+// ══════════════════════════════════════
+const WD=['日','一','二','三','四','五','六'];
+function tick(){
+  const n=new Date();
+  document.getElementById('clock').textContent=
+    [n.getHours(),n.getMinutes(),n.getSeconds()].map(v=>String(v).padStart(2,'0')).join(':');
+  document.getElementById('date-disp').textContent=
+    `${n.getFullYear()} · ${n.getMonth()+1}/${String(n.getDate()).padStart(2,'0')} 週${WD[n.getDay()]}`;
+}
+tick();setInterval(tick,1000);
+
+// ══════════════════════════════════════
+// SEA SPARKLES
+// ══════════════════════════════════════
+const sc=document.getElementById('sparkles');
+for(let i=0;i<22;i++){
+  const s=document.createElement('div');
+  s.className='sparkle';
+  s.style.cssText=`left:${20+Math.random()*60}%;bottom:${16+Math.random()*14}%;animation-duration:${1.5+Math.random()*2.5}s;animation-delay:${Math.random()*3}s`;
+  sc.appendChild(s);
+}
+</script>
+</body>
+</html>
